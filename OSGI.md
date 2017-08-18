@@ -8,3 +8,6 @@
 
 * All objects managed by OSGi container are components. You qualify components as services. This means that all services are components but not vice-versa.
 Components can refer/call (using container injection – @Reference) other services but not components. In other words, a component cannot be injected into another component / service. Only services can be injected into another component.
+
+* OSGI Modules
+* Module Structure: A JAR File with a Manifest
