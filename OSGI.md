@@ -11,3 +11,24 @@ Components can refer/call (using container injection – @Reference) other servi
 
 * OSGI Modules
 * Module Structure: A JAR File with a Manifest
+* It has one mandatory file: META-INF/MANIFEST.MF
+Here are some of the most commonly used headers:
+* Bundle-Name: User friendly name of the module.
+* Bundle-SymbolicName: Globally unique identifier for the module. Java package conventions (e.g., com.liferay.journal.api) are commonly used.
+* Bundle-Version: Version of the module.
+* Export-Package: Packages from this module to make accessible to other modules.
+* Import-Package: Packages this module requires that other modules provide.
+* Bundle-ActivationPolicy: lazy
+* Modules are activated eagerly by default.
+* If a module specifies a lazy activation policy, as shown in the manifest header below, it’s activated only after another module requests one of its classes
+
+Building Modules with Bnd:
+* most common way to build modules is with a little tool called Bnd simplifies generating manifest metadata.
+* developers use Bnd to generate MANIFEST.MF file instead of manually creating it.
+* it automatically transverses a module’s code to identify external classes the module uses and adds them to the manifest’s list of packages to import.
+* generates the manifest based on a file called bnd.bnd in the project root.
+*  main difference with MANIFEST file is that the bnd.bnd file doesn’t specify an Import-Package header.
+
+
+LEVERAGING DEPENDENCIES:
+* using an OSGi manifest, a module declares the Java packages it consumes and shares. 
