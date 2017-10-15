@@ -1,0 +1,1 @@
+* [IPC](https://github.com/Venkat5357/liferay/wiki/ipc)
