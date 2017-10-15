@@ -29,3 +29,14 @@ Render Parameters:
 * The parameter sharing scope for a page is controlled by a page parameter param.sharing.scope.
 * If you want to prevent all render parameters used on a given page from being shared with other pages, you can set the parameter param.sharing.scope to the reserved value ibm.portal.sharing.scope.page.
 * You can remove public render parameters using removePublicRenderParameter method of the ActionResponse or EventResponse Object.
+
+* Event Mechanism
+* Events based IPC was introduced in JSR 286 or we can say in Portlet 2.0.
+* define <supported-publishing-event> in  along with qualifier and payload in sender portlet portlet.xml
+* define <supported-processing-event> in reciever portlet.xml
+* in reciever portlet must implemetn Eventportlet interface.Overifde ProcessEvent method 
+@ProcessEvent(qname = "{http://aditya/events}foodType")
+	public void receiveFoodType(EventRequest request, EventResponse response) {
+	Event event = request.getEvent();
+	String foodType  = (String) event.getValue();  
+	request.setAttribute("foodType", foodType);  
